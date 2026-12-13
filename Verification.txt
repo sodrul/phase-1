@@ -1,0 +1,41 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Domain -> /workspace/Engine/Domain/bin/Release/net10.0/Domain.dll
+  Infrastructure -> /workspace/Engine/Infrastructure/bin/Release/net10.0/Infrastructure.dll
+  Checks -> /workspace/Engine/Checks/bin/Release/net10.0/Checks.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.28
+PASS weights and valid fixtures
+PASS invalid weight
+PASS overlap or gap rejected
+PASS overlap or gap rejected
+PASS calculation cycle
+PASS operation cycle
+PASS decimal bands
+PASS grade and rounding
+PASS salary tiers
+PASS daily fixture
+PASS connectors and independent products
+PASS stale draft
+PASS maker cannot publish
+PASS one winning publication
+PASS replay and product isolation
+PASS configuration history
+PASS decline overrides referral
+PASS referral blocks approval
+PASS typed audit guard
+PASS untested lower amount rejected
+PASS lowest cap enforced
+PASS late child FK rollback
+PASS concurrent and sequential retry
+PASS different payload conflict
+PASS sealed aggregate, decline, caps and trials
+PASS wrong scopes cannot read
+PASS assessment must keep parent version
+PASS assessment on old version
+PASS relational findings and redaction
+PASS immutable grades

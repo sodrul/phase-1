@@ -1,0 +1,559 @@
+{
+  "Policies": [
+    {
+      "PolicyId": 1,
+      "Total": 100.0,
+      "ScaleTo": 100.0,
+      "Minimum": 50000.0,
+      "Maximum": 500000.0,
+      "IncrementBy": 50000.0,
+      "ProductLimit": 500000.0
+    }
+  ],
+  "Fields": [
+    {
+      "Code": "account_no",
+      "Kind": "TEXT",
+      "Mandatory": true,
+      "RequiredFor": null
+    },
+    {
+      "Code": "customer_id",
+      "Kind": "TEXT",
+      "Mandatory": true,
+      "RequiredFor": null
+    },
+    {
+      "Code": "requested_amount",
+      "Kind": "NUMBER",
+      "Mandatory": false,
+      "RequiredFor": null
+    },
+    {
+      "Code": "collateral_value",
+      "Kind": "NUMBER",
+      "Mandatory": true,
+      "RequiredFor": null
+    }
+  ],
+  "Constants": [],
+  "Facts": [
+    {
+      "Code": "assessed_amount",
+      "Kind": "NUMBER",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "kyc_status",
+      "Kind": "BOOLEAN",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "trade_license_valid",
+      "Kind": "BOOLEAN",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "business_start_date",
+      "Kind": "DATE",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "avg_monthly_sales",
+      "Kind": "NUMBER",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "bureau_status",
+      "Kind": "ENUM",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    },
+    {
+      "Code": "collateral_value",
+      "Kind": "NUMBER",
+      "Missing": "REQUIRED",
+      "Fallback": null
+    }
+  ],
+  "Choices": [
+    {
+      "FactCode": "bureau_status",
+      "Symbol": "CLEAN"
+    },
+    {
+      "FactCode": "bureau_status",
+      "Symbol": "NEW"
+    },
+    {
+      "FactCode": "bureau_status",
+      "Symbol": "LATE"
+    },
+    {
+      "FactCode": "bureau_status",
+      "Symbol": "DEFAULT"
+    }
+  ],
+  "Operations": [
+    {
+      "Code": "CRM",
+      "Api": "CRM",
+      "Revision": 1,
+      "OnError": "TREAT_AS_MISSING"
+    },
+    {
+      "Code": "CIB",
+      "Api": "CIB",
+      "Revision": 1,
+      "OnError": "TREAT_AS_MISSING"
+    }
+  ],
+  "Inputs": [
+    {
+      "OperationCode": "CRM",
+      "Arg": "customerId",
+      "Placement": "BODY",
+      "FieldCode": "customer_id",
+      "FactCode": null,
+      "ConstantCode": null
+    },
+    {
+      "OperationCode": "CIB",
+      "Arg": "customerId",
+      "Placement": "BODY",
+      "FieldCode": "customer_id",
+      "FactCode": null,
+      "ConstantCode": null
+    }
+  ],
+  "Calculations": [
+    {
+      "FactCode": "assessed_amount",
+      "Strategy": "TrialAmount",
+      "Formula": null,
+      "ArrayPath": null,
+      "BalanceField": null,
+      "DateField": null
+    }
+  ],
+  "Dependencies": [],
+  "Bindings": [
+    {
+      "FactCode": "assessed_amount",
+      "Priority": 1,
+      "Origin": "Calculative",
+      "OperationCode": null,
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": null,
+      "Conversion": null,
+      "Selection": null,
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "kyc_status",
+      "Priority": 10,
+      "Origin": "ExternalApi",
+      "OperationCode": "CRM",
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": "$.data.kycStatus",
+      "Conversion": "{\"Y\":true,\"N\":false}",
+      "Selection": "Single",
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "trade_license_valid",
+      "Priority": 10,
+      "Origin": "ExternalApi",
+      "OperationCode": "CRM",
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": "$.data.tradeLicenseValid",
+      "Conversion": null,
+      "Selection": "Single",
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "business_start_date",
+      "Priority": 10,
+      "Origin": "ExternalApi",
+      "OperationCode": "CRM",
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": "$.data.businessStartDate",
+      "Conversion": "yyyy-MM-dd",
+      "Selection": "Single",
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "avg_monthly_sales",
+      "Priority": 10,
+      "Origin": "ExternalApi",
+      "OperationCode": "CRM",
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": "$.data.avgMonthlySales",
+      "Conversion": null,
+      "Selection": "Single",
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "bureau_status",
+      "Priority": 10,
+      "Origin": "ExternalApi",
+      "OperationCode": "CIB",
+      "FieldCode": null,
+      "ConstantCode": null,
+      "JsonPath": "$.data.bureauStatus",
+      "Conversion": null,
+      "Selection": "Single",
+      "WhenFact": null,
+      "WhenValue": null
+    },
+    {
+      "FactCode": "collateral_value",
+      "Priority": 10,
+      "Origin": "RequestParam",
+      "OperationCode": null,
+      "FieldCode": "collateral_value",
+      "ConstantCode": null,
+      "JsonPath": null,
+      "Conversion": null,
+      "Selection": null,
+      "WhenFact": null,
+      "WhenValue": null
+    }
+  ],
+  "Gates": [
+    {
+      "Code": "KYC",
+      "FactCode": "kyc_status",
+      "Comparison": "EQ",
+      "Operand": "true",
+      "Second": null,
+      "Failure": "DECLINE",
+      "Explanation": "KYC is not verified"
+    },
+    {
+      "Code": "LICENSE",
+      "FactCode": "trade_license_valid",
+      "Comparison": "EQ",
+      "Operand": "true",
+      "Second": null,
+      "Failure": "DECLINE",
+      "Explanation": "Trade license is not valid"
+    }
+  ],
+  "Tiers": [],
+  "Categories": [
+    {
+      "Code": "BUSINESS_STRENGTH",
+      "Title": "Business Strength",
+      "Points": 40.0
+    },
+    {
+      "Code": "REPAYMENT_BEHAVIOUR",
+      "Title": "Repayment Behaviour",
+      "Points": 35.0
+    },
+    {
+      "Code": "COLLATERAL",
+      "Title": "Collateral",
+      "Points": 25.0
+    }
+  ],
+  "Thresholds": [
+    {
+      "Code": "R4",
+      "CategoryCode": "COLLATERAL",
+      "Minimum": 10.0,
+      "Effect": "CAP_LIMIT",
+      "Cap": 200000.0,
+      "Explanation": "Collateral is weak: loan limit capped"
+    }
+  ],
+  "Parameters": [
+    {
+      "Code": "BUSINESS_AGE",
+      "CategoryCode": "BUSINESS_STRENGTH",
+      "Mode": "Duration",
+      "FactCode": "business_start_date",
+      "Divisor": null,
+      "Factor": 1.0,
+      "DurationUnit": "YEARS",
+      "Points": 20.0,
+      "DomainMin": null,
+      "ApplicableFlag": null
+    },
+    {
+      "Code": "MONTHLY_SALES",
+      "CategoryCode": "BUSINESS_STRENGTH",
+      "Mode": "NumberRange",
+      "FactCode": "avg_monthly_sales",
+      "Divisor": null,
+      "Factor": 1.0,
+      "DurationUnit": null,
+      "Points": 20.0,
+      "DomainMin": null,
+      "ApplicableFlag": null
+    },
+    {
+      "Code": "BUREAU",
+      "CategoryCode": "REPAYMENT_BEHAVIOUR",
+      "Mode": "Status",
+      "FactCode": "bureau_status",
+      "Divisor": null,
+      "Factor": 1.0,
+      "DurationUnit": null,
+      "Points": 20.0,
+      "DomainMin": null,
+      "ApplicableFlag": null
+    },
+    {
+      "Code": "LOAN_TO_SALES",
+      "CategoryCode": "REPAYMENT_BEHAVIOUR",
+      "Mode": "Percentage",
+      "FactCode": "assessed_amount",
+      "Divisor": "avg_monthly_sales",
+      "Factor": 100.0,
+      "DurationUnit": null,
+      "Points": 15.0,
+      "DomainMin": null,
+      "ApplicableFlag": null
+    },
+    {
+      "Code": "COLLATERAL_COVER",
+      "CategoryCode": "COLLATERAL",
+      "Mode": "Percentage",
+      "FactCode": "collateral_value",
+      "Divisor": "assessed_amount",
+      "Factor": 100.0,
+      "DurationUnit": null,
+      "Points": 25.0,
+      "DomainMin": null,
+      "ApplicableFlag": null
+    }
+  ],
+  "Bands": [
+    {
+      "ParameterCode": "BUSINESS_AGE",
+      "BandId": 52,
+      "Lo": 5.0,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 20.0
+    },
+    {
+      "ParameterCode": "BUSINESS_AGE",
+      "BandId": 53,
+      "Lo": 3.0,
+      "IncludeLo": true,
+      "Hi": 5.0,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 14.0
+    },
+    {
+      "ParameterCode": "BUSINESS_AGE",
+      "BandId": 54,
+      "Lo": 1.0,
+      "IncludeLo": true,
+      "Hi": 3.0,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 8.0
+    },
+    {
+      "ParameterCode": "BUSINESS_AGE",
+      "BandId": 55,
+      "Lo": null,
+      "IncludeLo": false,
+      "Hi": 1.0,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 3.0
+    },
+    {
+      "ParameterCode": "MONTHLY_SALES",
+      "BandId": 56,
+      "Lo": 500000.0,
+      "IncludeLo": false,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 20.0
+    },
+    {
+      "ParameterCode": "MONTHLY_SALES",
+      "BandId": 57,
+      "Lo": 200000.0,
+      "IncludeLo": false,
+      "Hi": 500000.0,
+      "IncludeHi": true,
+      "Symbol": null,
+      "Award": 14.0
+    },
+    {
+      "ParameterCode": "MONTHLY_SALES",
+      "BandId": 58,
+      "Lo": 100000.0,
+      "IncludeLo": false,
+      "Hi": 200000.0,
+      "IncludeHi": true,
+      "Symbol": null,
+      "Award": 8.0
+    },
+    {
+      "ParameterCode": "MONTHLY_SALES",
+      "BandId": 59,
+      "Lo": null,
+      "IncludeLo": false,
+      "Hi": 100000.0,
+      "IncludeHi": true,
+      "Symbol": null,
+      "Award": 3.0
+    },
+    {
+      "ParameterCode": "BUREAU",
+      "BandId": 60,
+      "Lo": null,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": "CLEAN",
+      "Award": 20.0
+    },
+    {
+      "ParameterCode": "BUREAU",
+      "BandId": 61,
+      "Lo": null,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": "NEW",
+      "Award": 12.0
+    },
+    {
+      "ParameterCode": "BUREAU",
+      "BandId": 62,
+      "Lo": null,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": "LATE",
+      "Award": 8.0
+    },
+    {
+      "ParameterCode": "BUREAU",
+      "BandId": 63,
+      "Lo": null,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": "DEFAULT",
+      "Award": 0.0
+    },
+    {
+      "ParameterCode": "LOAN_TO_SALES",
+      "BandId": 64,
+      "Lo": null,
+      "IncludeLo": false,
+      "Hi": 30.0,
+      "IncludeHi": true,
+      "Symbol": null,
+      "Award": 15.0
+    },
+    {
+      "ParameterCode": "LOAN_TO_SALES",
+      "BandId": 65,
+      "Lo": 30.0,
+      "IncludeLo": false,
+      "Hi": 60.0,
+      "IncludeHi": true,
+      "Symbol": null,
+      "Award": 10.0
+    },
+    {
+      "ParameterCode": "LOAN_TO_SALES",
+      "BandId": 66,
+      "Lo": 60.0,
+      "IncludeLo": false,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 3.0
+    },
+    {
+      "ParameterCode": "COLLATERAL_COVER",
+      "BandId": 67,
+      "Lo": 150.0,
+      "IncludeLo": true,
+      "Hi": null,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 25.0
+    },
+    {
+      "ParameterCode": "COLLATERAL_COVER",
+      "BandId": 68,
+      "Lo": 100.0,
+      "IncludeLo": true,
+      "Hi": 150.0,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 15.0
+    },
+    {
+      "ParameterCode": "COLLATERAL_COVER",
+      "BandId": 69,
+      "Lo": null,
+      "IncludeLo": false,
+      "Hi": 100.0,
+      "IncludeHi": false,
+      "Symbol": null,
+      "Award": 5.0
+    }
+  ],
+  "Grades": [
+    {
+      "Code": "A",
+      "Lo": 75.0,
+      "Hi": 100.0,
+      "IncludeHi": true,
+      "LoanLimit": 500000.0,
+      "Decision": "AUTO_APPROVE",
+      "Risk": "Low risk"
+    },
+    {
+      "Code": "B",
+      "Lo": 55.0,
+      "Hi": 75.0,
+      "IncludeHi": false,
+      "LoanLimit": 300000.0,
+      "Decision": "AUTO_APPROVE_CRM",
+      "Risk": "Moderate risk"
+    },
+    {
+      "Code": "C",
+      "Lo": 0.0,
+      "Hi": 55.0,
+      "IncludeHi": false,
+      "LoanLimit": 0.0,
+      "Decision": "DECLINE",
+      "Risk": "High risk"
+    }
+  ]
+}

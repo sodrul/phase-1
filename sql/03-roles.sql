@@ -1,0 +1,24 @@
+-- Optional. Assign only to trusted internal service identities.
+CREATE ROLE cs_reader;
+CREATE ROLE cs_editor;
+CREATE ROLE cs_publisher;
+CREATE ROLE cs_writer;
+GRANT SELECT ON dbo.cs_version TO cs_reader;
+GRANT SELECT ON dbo.cs_source_api TO cs_reader;
+GRANT SELECT ON dbo.cs_config_audit TO cs_reader;
+ALTER ROLE cs_reader ADD MEMBER cs_editor;
+ALTER ROLE cs_reader ADD MEMBER cs_publisher;
+ALTER ROLE cs_reader ADD MEMBER cs_writer;
+GRANT INSERT ON dbo.cs_version TO cs_editor;
+GRANT UPDATE ON dbo.cs_version (Maker,Document) TO cs_editor;
+GRANT INSERT ON dbo.cs_config_audit TO cs_editor;
+GRANT EXECUTE ON dbo.cs_publish TO cs_publisher;
+GRANT SELECT,INSERT ON dbo.cs_evaluation TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_trial TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_call TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_fact TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_gate TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_category TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_threshold TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_line TO cs_writer;
+GRANT INSERT ON dbo.cs_evaluation_reason TO cs_writer;
