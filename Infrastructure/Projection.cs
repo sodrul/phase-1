@@ -10,18 +10,18 @@ internal static class Projection
         var json = JsonSerializer.Serialize(value);
         using var doc = JsonDocument.Parse(json);
         foreach (var collection in doc.RootElement.EnumerateObject())
-        foreach (var row in collection.Value.EnumerateArray())
-        foreach (var item in row.EnumerateObject())
-        {
-            if (item.Value.ValueKind == JsonValueKind.Number)
-                Exact(item.Value.GetDecimal());
-            if (item.Value.ValueKind != JsonValueKind.String) continue;
-            var text = item.Value.GetString()!;
-            var wide = item.Name is "Title" or "Explanation" or "Formula" or "JsonPath" or "Conversion"
-                or "ArrayPath" or "Literal" or "Fallback" or "Operand" or "Second" or "Risk" or "Provenance";
-            if (text.Length > (wide ? 500 : 64) || (!wide && text.Any(c => c > 127)))
-                throw new InvalidDataException("Unrepresentable field " + item.Name);
-        }
+            foreach (var row in collection.Value.EnumerateArray())
+                foreach (var item in row.EnumerateObject())
+                {
+                    if (item.Value.ValueKind == JsonValueKind.Number)
+                        Exact(item.Value.GetDecimal());
+                    if (item.Value.ValueKind != JsonValueKind.String) continue;
+                    var text = item.Value.GetString()!;
+                    var wide = item.Name is "Title" or "Explanation" or "Formula" or "JsonPath" or "Conversion"
+                        or "ArrayPath" or "Literal" or "Fallback" or "Operand" or "Second" or "Risk" or "Provenance";
+                    if (text.Length > (wide ? 500 : 64) || (!wide && text.Any(c => c > 127)))
+                        throw new InvalidDataException("Unrepresentable field " + item.Name);
+                }
         return json;
     }
 

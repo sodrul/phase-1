@@ -78,9 +78,9 @@ All 22 workbook tables are listed in workbook order. Keys after V, E or T are lo
 |evaluation_category|Split into evaluation_category, evaluation_threshold|T + category subtotal and applicable maximum. T + rule captures each comparison, adjusted minimum, effect and cap|
 |evaluation_line|Revised evaluation_line|T + parameter, optional band, applicability, earned points and sealed computation|
 
-demo_customer exists only in 02-demo.sql. It provides four synthetic request records and no live connector. The SQL seed and readable JSON fixtures describe the same policies. Version 2 of JBPLC/E_LOAN is an unapproved copy for review.
+demo_customer exists only in 02-demo.sql. It provides four synthetic request records and no live connector. 04-admin.sql adds discard protection and source registration permissions. The SQL seed and readable JSON fixtures describe the same policies. Version 2 of JBPLC/E_LOAN is an unapproved copy for review.
 
-## Later orchestration contract
+## Orchestration contract
 
 1. Authorize scope and applicant, check idempotency, pin the active version and record engine build and business date. Trial zero holds shared facts and summary, positive trials hold amount-specific results. Partial breakdowns may exist for early termination. The writer checks supplied outcomes but cannot prove the future evaluator emitted every required row. Emit all applicable comparisons, including passed rules.
 2. Traverse declared calculation dependencies, binding conditions and operation fact inputs. Select enabled bindings by ascending priority. Resolve prerequisites first, skip inactive branches, and run independent ready operations concurrently. Use one in-flight task per evaluation, pinned operation and HMAC of normalized resolved inputs (sorted keys, invariant numbers, ISO dates, unambiguous nulls, normalized placement). Share its response across facts and trials. Record attempts, elapsed milliseconds, HTTP status and safe outcome. A changed input creates another call. No cross-customer cache.
