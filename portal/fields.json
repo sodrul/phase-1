@@ -1,0 +1,141 @@
+{
+  "Policies": {
+    "PolicyId": "int",
+    "Total": "decimal",
+    "ScaleTo": "decimal",
+    "Minimum": "decimal",
+    "Maximum": "decimal",
+    "IncrementBy": "decimal",
+    "ProductLimit": "decimal"
+  },
+  "Fields": {
+    "Code": "string",
+    "Kind": "string",
+    "Mandatory": "bool",
+    "RequiredFor": "string?"
+  },
+  "Constants": {
+    "Code": "string",
+    "Kind": "string",
+    "Literal": "string"
+  },
+  "Facts": {
+    "Code": "string",
+    "Kind": "string",
+    "Missing": "string",
+    "Fallback": "string?"
+  },
+  "Choices": {
+    "FactCode": "string",
+    "Symbol": "string"
+  },
+  "Operations": {
+    "Code": "string",
+    "Api": "string",
+    "Revision": "int",
+    "OnError": "string"
+  },
+  "Inputs": {
+    "OperationCode": "string",
+    "Arg": "string",
+    "Placement": "string",
+    "FieldCode": "string?",
+    "FactCode": "string?",
+    "ConstantCode": "string?"
+  },
+  "Calculations": {
+    "FactCode": "string",
+    "Strategy": "string",
+    "Formula": "string?",
+    "ArrayPath": "string?",
+    "BalanceField": "string?",
+    "DateField": "string?"
+  },
+  "Dependencies": {
+    "FactCode": "string",
+    "Needs": "string"
+  },
+  "Bindings": {
+    "FactCode": "string",
+    "Priority": "int",
+    "Origin": "string",
+    "OperationCode": "string?",
+    "FieldCode": "string?",
+    "ConstantCode": "string?",
+    "JsonPath": "string?",
+    "Conversion": "string?",
+    "Selection": "string?",
+    "WhenFact": "string?",
+    "WhenValue": "string?"
+  },
+  "Gates": {
+    "Code": "string",
+    "FactCode": "string",
+    "Comparison": "string",
+    "Operand": "string",
+    "Second": "string?",
+    "Failure": "string",
+    "Explanation": "string"
+  },
+  "Tiers": {
+    "GateCode": "string",
+    "SalaryFact": "string",
+    "FloorSalary": "decimal",
+    "CeilingPct": "decimal"
+  },
+  "Categories": {
+    "Code": "string",
+    "Title": "string",
+    "Points": "decimal"
+  },
+  "Thresholds": {
+    "Code": "string",
+    "CategoryCode": "string",
+    "Minimum": "decimal",
+    "Effect": "string",
+    "Cap": "decimal?",
+    "Explanation": "string"
+  },
+  "Parameters": {
+    "Code": "string",
+    "CategoryCode": "string",
+    "Mode": "string",
+    "FactCode": "string",
+    "Divisor": "string?",
+    "Factor": "decimal",
+    "DurationUnit": "string?",
+    "Points": "decimal",
+    "DomainMin": "decimal?",
+    "ApplicableFlag": "string?"
+  },
+  "Bands": {
+    "ParameterCode": "string",
+    "BandId": "int",
+    "Lo": "decimal?",
+    "IncludeLo": "bool",
+    "Hi": "decimal?",
+    "IncludeHi": "bool",
+    "Symbol": "string?",
+    "Award": "decimal"
+  },
+  "Grades": {
+    "Code": "string",
+    "Lo": "decimal",
+    "Hi": "decimal",
+    "IncludeHi": "bool",
+    "LoanLimit": "decimal",
+    "Decision": "string",
+    "Risk": "string"
+  },
+  "Connectors": {
+    "Api": "string",
+    "Revision": "int",
+    "Endpoint": "string",
+    "Verb": "string",
+    "Auth": "string",
+    "SecretRef": "string",
+    "TokenEndpoint": "string?",
+    "TimeoutMs": "int",
+    "Retries": "int"
+  }
+}

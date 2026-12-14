@@ -1,14 +1,21 @@
-  Determining projects to restore...
-  All projects are up-to-date for restore.
-  Domain -> /workspace/Engine/Domain/bin/Release/net10.0/Domain.dll
-  Infrastructure -> /workspace/Engine/Infrastructure/bin/Release/net10.0/Infrastructure.dll
-  Checks -> /workspace/Engine/Checks/bin/Release/net10.0/Checks.dll
-
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:01.28
+Time Elapsed 00:00:02.46
+
+> build
+> tsc --noEmit && vite build --outDir ../Api/wwwroot --emptyOutDir
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1701 modules transformed.
+rendering chunks...
+computing gzip size...
+../Api/wwwroot/index.html                   0.43 kB │ gzip:  0.29 kB
+../Api/wwwroot/assets/index-Bf_3YkIx.css    6.80 kB │ gzip:  2.36 kB
+../Api/wwwroot/assets/index-CkS2KCeG.js   247.58 kB │ gzip: 78.43 kB
+✓ built in 2.39s
 PASS weights and valid fixtures
 PASS invalid weight
 PASS overlap or gap rejected
@@ -19,6 +26,10 @@ PASS decimal bands
 PASS grade and rounding
 PASS salary tiers
 PASS daily fixture
+PASS Bearer authentication, body/query mapping and retry
+PASS Basic authentication, body/query mapping and retry
+PASS ApiKey authentication, body/query mapping and retry
+PASS OAuth2ClientCredentials authentication, body/query mapping and retry
 PASS connectors and independent products
 PASS stale draft
 PASS maker cannot publish
@@ -39,3 +50,9 @@ PASS assessment must keep parent version
 PASS assessment on old version
 PASS relational findings and redaction
 PASS immutable grades
+PASS persisted evaluation, retry, conflict and scope isolation
+PASS HRIS segment and incomplete persistence
+PASS isolated simulations, daily series validation, salary gates, referral, multiple caps and re-scoring
+PASS draft validation, concurrency, publication and pinned assessment after republishing
+PASS connector registration and rejection of insecure URLs
+PASS browser draft, JSONPath, both simulators, mobile layout

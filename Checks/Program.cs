@@ -39,6 +39,7 @@ using var statement = JsonDocument.Parse(File.ReadAllText("fixtures/statement.js
 var daily = statement.RootElement.GetProperty("data").GetProperty("daily").EnumerateArray().ToArray();
 Check(daily.Length == 180 && daily.Select((x, i) => x.GetProperty("date").GetString() == new DateOnly(2026, 1, 1).AddDays(i).ToString("yyyy-MM-dd")).All(x => x)
  && daily.Sum(x => x.GetProperty("closing").GetDecimal()) / 180 == 1089.5m, "daily fixture");
+await ConnectorChecks.Run();
 if (!args.Contains("--sql")) { Console.WriteLine("SQL omitted. Supply --sql for disposable seeded database."); return; }
 var cs = Environment.GetEnvironmentVariable("CREDIT_SQL") ?? throw new Exception("Set CREDIT_SQL");
 var db = new Store(cs, new TestKeys());

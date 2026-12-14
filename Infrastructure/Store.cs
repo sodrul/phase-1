@@ -14,7 +14,7 @@ public interface IKeys
     byte[] Resolve(Scope scope, string keyRef);
 }
 
-public sealed class Store(string connectionString, IKeys keys) : IScorecards, IEvaluations
+public sealed partial class Store(string connectionString, IKeys keys) : IScorecards, IEvaluations
 {
     static readonly string Details = new StreamReader(typeof(Store).Assembly.GetManifestResourceStream("Infrastructure.Audit.sql")!).ReadToEnd();
     const string Filter = "Org=@o AND Product=@p";
@@ -35,7 +35,7 @@ public sealed class Store(string connectionString, IKeys keys) : IScorecards, IE
         await using var db = new SqlConnection(connectionString);
         await db.OpenAsync(ct);
         using var cmd = Command(db, scope, $"""
-   SELECT Ver,State,Stamp,Document FROM dbo.cs_version WHERE {Filter} AND
+   SELECT Ver,State,Stamp,Document FROM dbo.cs_version v WHERE {Filter} AND NOT EXISTS (SELECT 1 FROM dbo.cs_config_audit a WHERE a.Org=v.Org AND a.Product=v.Product AND a.Ver=v.Ver AND a.EventKind='Discard') AND
     ((@v IS NULL AND State='Published') OR Ver=@v);
    """, ("@v", version));
         await using var reader = await cmd.ExecuteReaderAsync(ct);
